@@ -10,6 +10,8 @@ Clone down the otb directory:
 
 There are two types of input you'll need to run otb, a bam file of your HiFi reads, and a left and right fastq/fasta of your Hi-C reads. 
 
+If "$NXF_SINGULARITY_CACHEDIR" is set in your .bashrc or more generally in your environment, otb will try to download to that directory. You can prefetch the containers with [check_env.sh](otb-and-singularity-containers)
+
 ### Running otb 
 
 After cloning otb, and getting your data ready, it is time to start an otb.sh run, it's best to start with finding out what options there are:
@@ -98,9 +100,13 @@ Polishing can be one of three pipelines, a simple (ragtag.py with error correcte
 * "merfin": merfin variant calls ontop of ragtag, bcftools consensus
 * "dv": deep variant calls ontop of ragtag, bcftools consensus
 
-Busco will try to find existing busco databases if they exist. Busco can be turned on with --bsuco
+Busco will try to find existing busco databases if they exist. Busco can be turned on with --busco
 
+in general then your call to otb.sh will look like:
 
+nextflow run run.nf -c config/slurm_usda.cfg --mode="heterozygous" --threads="40" --readf="RawHiC/JBNL_HiC___CAGTGCTT_Neodiprion_virginianus_I1014_L2_R1.fastq.gz" --readr="RawHiC/JBNL_HiC___CAGTGCTT_Neodiprion_virginianus_I1014_L2_R2.fastq.gz" --busco --polish --polishtype="simple" --readbam='RawHiFi/*.bam' --assembly="Neodiprion_virginianus_male"
+
+**note:** that any number of bam files can be used, by denoting the --readbam command with single quotes.
 
 There is the possibility that otb will fail, you can submit a ticket for help, but you can start [starting to troubleshoot](how-to-run-check_env.sh-(Check-Environment)) yourself. It's possible if you are running otb on an older cluster that singularity may give issues, there are some [simple changes](Running-otb-with-unprivileged-user-on-an-older-HPC) you can check. 
 
@@ -134,5 +140,55 @@ module load nextflow/20.07.1
 ```
 
 ### Results
+
+Your results will be in /results, and will take the form of:
+
+```
+results/
+├── busco_no_polish
+├── busco_polish
+├── filtering
+│   ├── bam_check.log.txt
+│   ├── fastq_check.log.txt
+│   └── filtering_information.log.txt
+├── genome
+│   ├── left.fastq.gz.stats
+│   ├── log
+│   │   ├── gfa2fasta.log.txt
+│   │   └── HiFiASM.log.txt
+│   ├── Neodiprion_virginianus_male.bp.hap1.p_ctg.gfa.fasta 
+│   ├── Neodiprion_virginianus_male.bp.hap1.p_ctg.gfa.fasta.stats
+│   ├── Neodiprion_virginianus_male.bp.hap2.p_ctg.gfa.fasta
+│   ├── Neodiprion_virginianus_male.bp.p_ctg.gfa.fasta 
+│   └── right.fastq.gz.stats
+├── genomescope
+│   ├── genomescope2.log.txt
+│   ├── jellyfish.log.txt
+│   ├── kcov.txt 
+│   ├── Neodiprion_virginianus_male
+│   │   ├── fitted_hist.png 
+│   │   ├── linear_plot.png 
+│   │   ├── log_plot.png 
+│   │   ├── lookup_table.txt
+│   │   ├── model.txt 
+│   │   ├── progress.txt 
+│   │   ├── summary.txt 
+│   │   ├── transformed_linear_plot.png 
+│   │   └── transformed_log_plot.png 
+│   └── version.txt 
+└── software_versions
+    ├── any2fasta_version.txt
+    ├── bbtools_version.txt
+    ├── bcftools_version.txt
+    ├── busco_version.txt
+    ├── genomescope_version.txt
+    ├── hicstuff_version.txt
+    ├── hifiasm_version.txt
+    ├── jellyfish_version.txt
+    ├── pbadapterfilt_version.txt
+    ├── ragtag_version.txt
+    ├── samtools_version.txt
+    └── shhquis_version.txt
+```
 
 Making sense of your [results](otb-`results`-structure)
