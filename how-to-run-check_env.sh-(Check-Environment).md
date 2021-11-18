@@ -8,6 +8,10 @@ Singularity cache locations
 In general the output will look like:
 
 ```bash
+[Thu Nov 18 15:32:32 CST 2021]: checking computing environment
+Linux RedHat 7.9.2009(Core 3.10.0-1160.11.1.el7.x86_64 x86_64)
+[Thu Nov 18 15:32:32 CST 2021]: ENV Variables
+
 [SINGULARITY_LOCALCADHEDIR] Singularity local cache directory:
 /project/ag100pest/david.molik/.singularity
 [SINGULARITY_CACHEDIR] Singularity cache directory:
