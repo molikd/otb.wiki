@@ -18,6 +18,90 @@ After cloning otb, and getting your data ready, it is time to start an otb.sh ru
 ./otb.sh --help
 ```
 
+When you run otb.sh you will give it a number of command line flags to customize the run, the total flags are as follows:
+
+```
+
+  utilities 
+    -h or --help
+       display this message and exit
+
+    -v or --version
+       display otb version and exit
+
+    -s or --supress
+       supress stop and checks, and submit without sending to background
+
+    -c or --check
+       perform checks to insure smoother operation
+
+  required:
+    -f or --forward
+       a fastq or fastq.gz file for the pipline, order does not matter
+
+    -r or --reverse
+       another fastq or fastq.gz file for the pipeline, order does not matter
+
+    -b or --bam
+       path to bam file, may include a wildcard for multiple ban files
+
+
+  suggested:
+    -m or --mode
+       mode to use, must be one of "phasing","homozygous","heterozygous","trio", default: homozygous
+
+    -t or --threads
+       number of threads to use, clusters sometimes use this as number of cores, default: 20
+
+    -n or --name
+       a name for the assembly 
+
+    grid computing:
+       select one of the following, defaults to local which is highly not-recomended
+    --sge
+    --slurm
+    --slurm-usda
+
+    --polish-type
+       turn on polishing one of:
+          "simple": ragtag patching and shhquis rearangement
+          "merfin": merfin variant calls ontop of ragtag, bcftools consensus
+          "dv": deep variant calls ontop of ragtag, bcftools consensus
+
+    busco:
+       busco options, requires a lineage option
+    --busco
+       busco flag turns on busco
+    select one of the following (all imply --busco):
+       --auto-lineage
+          try to use auto lineage finder from busco
+       --auto-lineage-prok
+          try to use auto lineage finder from busco, but limit to prokaryotes
+       --auto-lineage-euk
+          try to use auto linage finder from busco, but limit to eukaryotes
+       -l or --lineage
+          use a specific lineage with busco (recomended)
+       -p or --busco-path
+          run busco in offline mode, with path to database, or with database name to try and download
+```
+
+The big options are the mode of operation, the type of polishing (if any), and busco options. The mode of operations is denoted by `--mode` or `-m` and is followed by one of:
+
+* "phasing" - phased genomes with Hi-C data
+* "homozygous" - for homozygous genomes with Hi-C data
+* "heterozygous"- heterozygous genomes with Hi-C data
+* "trio" - trio binned genomes with Hi-C data
+
+Polishing can be one of three pipelines, a simple (ragtag.py with error corrected reads), a merfin, or a google deep variant polish, you can also choose not to polish. 
+
+* "simple": ragtag patching and shhquis rearangement
+* "merfin": merfin variant calls ontop of ragtag, bcftools consensus
+* "dv": deep variant calls ontop of ragtag, bcftools consensus
+
+Busco will try to find existing busco databases if they exist. Busco can be turned on with --bsuco
+
+
+
 There is the possibility that otb will fail, you can submit a ticket for help, but you can start [starting to troubleshoot](how-to-run-check_env.sh-(Check-Environment)) yourself. It's possible if you are running otb on an older cluster that singularity may give issues, there are some [simple changes](Running-otb-with-unprivileged-user-on-an-older-HPC) you can check. 
 
 You can also create an execution script for otb, you'll use the `-s` flag for a headless run. Here is an example slurm script:
