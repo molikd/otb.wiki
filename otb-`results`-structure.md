@@ -76,5 +76,5 @@ results/
 
 What we can see is that a lot of the results are actually links, this is done to save space. 
 
-In `software_versions`, each tool has it's own version file containing information on the version of that tool used. Neodiprion_virginianus_male.bp.p_ctg.gfa.fasta is the final genome in this case. the prefix 'polished' will be used in merfin and deepvariant polishes. 
+In `software_versions`, each tool has it's own version file containing information on the version of that tool used. Neodiprion_virginianus_male.bp.p_ctg.gfa.fasta is the final genome in this case. the prefix 'polished' will be used in polishes, and the genome will be in `genome.out.fasta`, otherwise the workflow will finish at `p_ctg.gfa.fasta`
 
