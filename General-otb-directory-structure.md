@@ -196,17 +196,21 @@ He're we see much the same, but with otb files linked out to files coressponding
 
 <a href="https://github.com/molikd/otb/blob/main">0_Xylecopa_micans</a><br>
 ├── <a href="https://github.com/molikd/otb/blob/main/config/">config</a><br>
-├── <a href="https://github.com/molikd/otb/blob/main/execute.slurm">execute.slurm</a><br>
+├── execute.slurm<br>
 ├── <a href="https://github.com/molikd/otb/blob/main/LICENSE">LICENSE</a><br>
-├── <a href="https://github.com/molikd/otb/blob/main/nextflow-Xylecopa_micans.log.txt">nextflow-Xylecopa_micans.log.txt</a><br>
+├── nextflow-Xylecopa_micans.log.txt<br>
 ├── <a href="https://github.com/molikd/otb/blob/main/otb.sh">otb.sh</a><br>
-├── <a href="https://github.com/molikd/otb/blob/main/RawHiC/">RawHiC</a><br>
-├── <a href="https://github.com/molikd/otb/blob/main/RawHiFI/">RawHiFI</a><br>
+├── RawHiC<br>
+├── RawHiFI<br>
 ├── <a href="https://github.com/molikd/otb/blob/main/README.md">README.md</a><br>
-├── <a href="https://github.com/molikd/otb/blob/main/results/">results</a><br>
+├── results<br>
 ├── <a href="https://github.com/molikd/otb/blob/main/run.nf">run.nf</a><br>
 ├── <a href="https://github.com/molikd/otb/blob/main/scr/">scr</a><br>
-├── <a href="https://github.com/molikd/otb/blob/main/stderr.6595761.ceres19-compute-98">stderr.6595761.ceres19-compute-98</a><br>
-├── <a href="https://github.com/molikd/otb/blob/main/stdout.6595761.ceres19-compute-98">stdout.6595761.ceres19-compute-98</a><br>
-├── <a href="https://github.com/molikd/otb/blob/main/work/">work</a><br>
-└── <a href="https://github.com/molikd/otb/blob/main/Xylecopa_micans.nextflow.command.txt">Xylecopa_micans.nextflow.command.txt</a>
+├── stderr.6595761.ceres19-compute-98<br>
+├── stdout.6595761.ceres19-compute-98<br>
+├── work<br>
+└── Xylecopa_micans.nextflow.command.txt
+
+descriptions of config, and scr
+descriptions of results
+descriptions of work
