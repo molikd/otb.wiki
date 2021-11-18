@@ -23,3 +23,4 @@ otb stands for *o*nly *t*he *b*est (HiFi/Hi-C genome assembly tools)
 
 Here you can check out [knowing your results](otb-`results`-structure) and a [general tutorial](Tutorial)
 
+If you are looking to contribute, then you might want to check out notes on [/config and /scr](scr-and--config), and how [/work](The-`work`-directory) directories work.
