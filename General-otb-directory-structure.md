@@ -211,6 +211,7 @@ He're we see much the same, but with otb files linked out to files coressponding
 ├── work<br>
 └── Xylecopa_micans.nextflow.command.txt
 
-descriptions of config, and scr
-descriptions of results
-descriptions of work
+Relevant pages:
+* [descriptions of /config, and /scr]
+* [descriptions of /results]
+* [descriptions of /work](The-`work`-directory)
