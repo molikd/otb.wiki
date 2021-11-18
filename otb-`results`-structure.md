@@ -2,27 +2,27 @@
 
 when otb is run, a sub-dirctory called `results` will be created in the [main directory](General-otb-directory-structure). It has the following directory structure:
 
-results/
-├── busco_no_polish
-├── busco_polish
-├── filtering
-├── genome
-│   └── log
-├── genomescope
-│   └── <Genome Name>
-└── software_versions
+results/<br>
+├── busco_no_polish<br>
+├── busco_polish<br>
+├── filtering<br>
+├── genome<br>
+│   └── log<br>
+├── genomescope<br>
+│   └── Genome Name<br>
+└── software_versions<br>
 
 In these directories you will find the following:
 
-results/
-├── busco_no_polish <- busco results from before any polishing
-├── busco_polish <- busco results from after any polishing
-├── filtering <- results of bam filtering 
-├── genome <- where the genome will be 
-│   └── log <- the log of any genome tools
-├── genomescope <- genomescope results
-│   └── <Genome Name> <- subdirectory in genomescope holding plots and tables
-└── software_versions <- the versions of all the software used 
+results/<br>
+├── busco_no_polish <- busco results from before any polishing<br>
+├── busco_polish <- busco results from after any polishing<br>
+├── filtering <- results of bam filtering <br>
+├── genome <- where the genome will be <br>
+│   └── log <- the log of any genome tools<br>
+├── genomescope <- genomescope results<br>
+│   └── <Genome Name> <- subdirectory in genomescope holding plots and tables<br>
+└── software_versions <- the versions of all the software used <br>
 
 An example of such output might look like the following:
 
