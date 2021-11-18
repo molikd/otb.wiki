@@ -3,10 +3,10 @@ In [otb repo](https://github.com/molikd/otb), under the [main directory](General
 In scr there are the following files, you may find youself needing some of the scripts:
 
 <a href="https://github.com/molikd/otb/scr">https://github.com/molikd/otb/scr</a><br>
-├── <a href="https://github.com/molikd/otb/scr/check_env.sh">check_env.sh</a> - checks the compute environment<br>
+├── <a href="https://github.com/molikd/otb/scr/check_env.sh">check_env.sh</a> - checks the compute environment, check out how-to-run<br>
 ├── <a href="https://github.com/molikd/otb/scr/force_prefetch_containers.sh">force_prefetch_containers.sh</a> - forces singularity to grab new underlying containers<br>
 ├── <a href="https://github.com/molikd/otb/scr/io.sh">io.sh</a> - general functions<br>
-└── <a href="https://github.com/molikd/otb/scr/prefetch_containers.sh">prefetch_containers.sh</a> - grabs the required singularity containers<br>
+└── <a href="https://github.com/molikd/otb/scr/prefetch_containers.sh">prefetch_containers.sh</a> - grabs the required singularity containers, check out how-to-run<br>
 
 
 Config holds [nextflow config](https://www.nextflow.io/docs/latest/config.html) files for running otb on different types of clusters:
