@@ -21,5 +21,5 @@
 
 otb stands for *o*nly *t*he *b*est (HiFi/Hi-C genome assembly tools) 
 
-Here you can check out, [knowing your results](otb-`results`-structure), and a general tutorial 
+Here you can check out, [knowing your results](otb-`results`-structure), and a [general tutorial](Tutorial)
 
