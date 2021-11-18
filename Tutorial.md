@@ -1,4 +1,4 @@
-
+otb utilizes its [directory structure](General-otb-directory-structure) in order to run the workflow. 
 
 [Optional Singularity setup](otb-and-singularity-containers.)
 
