@@ -1,18 +1,18 @@
 otb utilizes its [directory structure](General-otb-directory-structure) in order to run the workflow. Optionally, you can run some [singularity setup](otb-and-singularity-containers.) before running otb. In general though, your otb run will look like:
 
-### Setup
+## Setup
 
 Clone down the otb directory:
 
 `git clone https://github.com/molikd/otb.git`
 
-**We recommend that you create a /data directory in the top-level otb directory to keep track of input files. These can be soft links. **
+**Note** We recommend that you create a /data directory in the top-level otb directory to keep track of input files. These can be soft links.
 
 There are two types of input you'll need to run otb, a bam file of your HiFi reads, and a left and right fastq/fasta of your Hi-C reads. 
 
 If "$NXF_SINGULARITY_CACHEDIR" is set in your .bashrc or more generally in your environment, otb will try to download to that directory. You can prefetch the containers with [check_env.sh](otb-and-singularity-containers)
 
-### Running otb 
+## Running otb 
 
 After cloning otb, and getting your data ready, it is time to start an otb.sh run, it's best to start with finding out what options there are:
 
@@ -139,7 +139,7 @@ module load nextflow/20.07.1
 	-c -s
 ```
 
-### Results
+## Results
 
 Your results will be in /results, and will take the form of:
 
