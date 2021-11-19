@@ -1,4 +1,4 @@
-otb utilizes its [directory structure](General-otb-directory-structure) in order to run the workflow. Optionally, you can run some [singularity setup](otb-and-singularity-containers.) before running otb. In general though, your otb run will look like:
+otb utilizes a nextflow [directory structure](General-otb-directory-structure) in order to run the workflow. Optionally, you can run some [singularity setup](otb-and-singularity-containers.) before running otb. In general though, your otb run will look like:
 
 ## Setup
 
@@ -6,11 +6,11 @@ Clone down the otb directory:
 
 `git clone https://github.com/molikd/otb.git`
 
-**Note** We recommend that you create a /data directory in the top-level otb directory to keep track of input files. These can be soft links.
+**Note:** We recommend that you create a /data directory in the top-level otb directory to keep track of input files. These can be soft links.
 
 There are two types of input you'll need to run otb, a bam file of your HiFi reads, and a left and right fastq/fasta of your Hi-C reads. 
 
-If "$NXF_SINGULARITY_CACHEDIR" is set in your .bashrc or more generally in your environment, otb will try to download to that directory. You can prefetch the containers with [check_env.sh](otb-and-singularity-containers)
+If `$NXF_SINGULARITY_CACHEDIR` is set in your .bashrc or more generally in your environment, otb will try to download to that directory. You can prefetch the containers with [prefetch_containers.sh](otb-and-singularity-containers)
 
 ## Running otb 
 
@@ -23,7 +23,6 @@ After cloning otb, and getting your data ready, it is time to start an otb.sh ru
 When you run otb.sh you will give it a number of command line flags to customize the run, the total flags are as follows:
 
 ```
-
   utilities 
     -h or --help
        display this message and exit
@@ -89,22 +88,24 @@ When you run otb.sh you will give it a number of command line flags to customize
 
 The big options are the mode of operation, the type of polishing (if any), and busco options. The mode of operations is denoted by `--mode` or `-m` and is followed by one of:
 
-* "phasing" - phased genomes with Hi-C data
-* "homozygous" - for homozygous genomes with Hi-C data
-* "heterozygous"- heterozygous genomes with Hi-C data
-* "trio" - trio binned genomes with Hi-C data
+* `phasing` - phased genomes with Hi-C data
+* `homozygous` - for homozygous genomes with Hi-C data
+* `heterozygous` - heterozygous genomes with Hi-C data
+* `trio` - trio binned genomes with Hi-C data
 
 Polishing can be one of three pipelines, a simple (ragtag.py with error corrected reads), a merfin, or a google deep variant polish, you can also choose not to polish. 
 
-* "simple": ragtag patching and shhquis rearangement
-* "merfin": merfin variant calls ontop of ragtag, bcftools consensus
-* "dv": deep variant calls ontop of ragtag, bcftools consensus
+* `simple`: ragtag patching and shhquis rearangement
+* `merfin`: merfin variant calls ontop of ragtag, bcftools consensus
+* `dv`: deep variant calls ontop of ragtag, bcftools consensus
 
 Busco will try to find existing busco databases if they exist. Busco can be turned on with --busco
 
 in general then your call to otb.sh will look like:
 
+```bash
 nextflow run run.nf -c config/slurm_usda.cfg --mode="heterozygous" --threads="40" --readf="RawHiC/JBNL_HiC___CAGTGCTT_Neodiprion_virginianus_I1014_L2_R1.fastq.gz" --readr="RawHiC/JBNL_HiC___CAGTGCTT_Neodiprion_virginianus_I1014_L2_R2.fastq.gz" --busco --polish --polishtype="simple" --readbam='RawHiFi/*.bam' --assembly="Neodiprion_virginianus_male"
+```
 
 **note:** that any number of bam files can be used, by denoting the --readbam command with single quotes.
 
