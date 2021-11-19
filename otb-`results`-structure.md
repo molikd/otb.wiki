@@ -1,4 +1,4 @@
-# Knowing Your Results
+# Getting to Know Your Results
 
 when otb is run, a sub-dirctory called `results` will be created in the [main directory](General-otb-directory-structure). It has the following directory structure:
 
