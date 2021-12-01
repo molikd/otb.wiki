@@ -101,7 +101,7 @@ Polishing can be one of three pipelines, a simple (ragtag.py with error correcte
 
 Busco will try to find existing busco databases if they exist. Busco can be turned on with --busco
 
-in general then your call to otb.sh will look like:
+in general then your call from otb.sh will look like, you can find this in `/reports/${NAME}.nextflow.command.txt` ([more information on reports dir](otb-`reports`-structure)):
 
 ```bash
 nextflow run run.nf -c config/slurm_usda.cfg --mode="heterozygous" --threads="40" --readf="RawHiC/JBNL_HiC___CAGTGCTT_Neodiprion_virginianus_I1014_L2_R1.fastq.gz" --readr="RawHiC/JBNL_HiC___CAGTGCTT_Neodiprion_virginianus_I1014_L2_R2.fastq.gz" --busco --polish --polishtype="simple" --readbam='RawHiFi/*.bam' --assembly="Neodiprion_virginianus_male"
