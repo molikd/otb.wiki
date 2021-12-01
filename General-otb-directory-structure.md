@@ -23,6 +23,7 @@ Here is the directory structure of a genome created for *Xylecopa micans*
 │   ├── m54334U_210423_073502.ccs.bam.md5
 │   └── m54334U_210423_073502.ccs.bam.pbi
 ├── README.md
+├── reports     
 ├── results
 │   ├── busco_no_polish
 │   ├── busco_polish
@@ -147,9 +148,9 @@ Here is the directory structure of a genome created for *Xylecopa micans*
 │   │       ├── JNBK_HiC_NA_NA_ACAGTG_Xylecopa_micans-Xylecopa_micans_HiC_I1143_L4_R1.fastq.gz -> /90daydata/project/ag100pest/software/OTB_test/0_Xylecopa_micans/RawHiC/JNBK_HiC_NA_NA_ACAGTG_Xylecopa_micans-Xylecopa_micans_HiC_I1143_L4_R1.fastq.gz
 │   │       ├── JNBK_HiC_NA_NA_ACAGTG_Xylecopa_micans-Xylecopa_micans_HiC_I1143_L4_R2.fastq.gz -> /90daydata/project/ag100pest/software/OTB_test/0_Xylecopa_micans/RawHiC/JNBK_HiC_NA_NA_ACAGTG_Xylecopa_micans-Xylecopa_micans_HiC_I1143_L4_R2.fastq.gz
 │   │       └── out
-│   │           ├── left.fastq.gz -> ../JNBK_HiC_NA_NA_ACAGTG_Xylecopa_micans-Xylecopa_micans_HiC_I1143_L4_R1.fastq.gz
-│   │           └── right.fastq.gz -> ../JNBK_HiC_NA_NA_ACAGTG_Xylecopa_micans-Xylecopa_micans_HiC_I1143_L4_R2.fastq.gz
-└── Xylecopa_micans.nextflow.command.txt
+                ├── left.fastq.gz -> ../JNBK_HiC_NA_NA_ACAGTG_Xylecopa_micans-Xylecopa_micans_HiC_I1143_L4_R1.fastq.gz
+                └── right.fastq.gz -> ../JNBK_HiC_NA_NA_ACAGTG_Xylecopa_micans-Xylecopa_micans_HiC_I1143_L4_R2.fastq.gz
+
 ```
 
 There's a lot going on here, so lets break it down. Let's run on the assumption that this user copied down the otb repo before adding that data they wanted processed. 
@@ -162,6 +163,7 @@ At the top-level directory, we have the following:
 ├── .nextflow/
 ├── RawHiC/
 ├── RawHiFI/
+├── reports/
 ├── results/
 ├── scr/
 └── work/
@@ -182,6 +184,7 @@ The `RawHiC` and `RawHiFi` directories are user added directories to store data 
 ├── RawHiFI/
 ├── README.md
 ├── results/
+├── reports/
 ├── run.nf
 ├── scr/
 ├── stderr.6595761.ceres19-compute-98
@@ -213,5 +216,6 @@ He're we see much the same, but with otb files linked out to files coressponding
 
 Relevant pages:
 * [descriptions of /config, and /scr]
+* [descriptions of /reports]
 * [descriptions of /results]
 * [descriptions of /work](The-`work`-directory)
