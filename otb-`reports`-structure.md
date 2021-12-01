@@ -1,4 +1,4 @@
-After running otb.sh you will find the following files in the /reports directory"
+After running otb.sh you will find the following files in the /reports directory, ${NAME} is determined by `./otb.sh` -n or `./otb.sh --name`
 
 ***
 
