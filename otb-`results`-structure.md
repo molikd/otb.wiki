@@ -7,8 +7,6 @@ results/<br>
 ├── busco_polish<br>
 ├── filtering<br>
 ├── genome<br>
-│   ├── yahs<br>
-│   │   └── log<br>
 │   └── log<br>
 ├── genomescope<br>
 │   └── Genome Name<br>
@@ -21,8 +19,6 @@ results/<br>
 ├── busco_polish <- busco results from after any polishing<br>
 ├── filtering <- results of bam filtering <br>
 ├── genome <- where the genome will be <br>
-│   ├── yahs <- yahs output if made<br>
-│   │   └── log <- yahs output logs if made<br>
 │   └── log <- the log of any genome tools<br>
 ├── genomescope <- genomescope results<br>
 │   └── <Genome Name> <- subdirectory in genomescope holding plots and tables<br>
