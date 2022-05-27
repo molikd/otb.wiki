@@ -1,4 +1,4 @@
-At its core, otb is a nextflow pipelien with some extra bells and whistles, this page describes the structure of an example otb project:
+At its core, otb is a nextflow pipeline with some extra bells and whistles, this page describes the structure of an example otb project:
 
 Here is the directory structure of a genome created for *Xylecopa micans*
 
