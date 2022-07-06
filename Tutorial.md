@@ -43,8 +43,8 @@ When you run otb.sh you will give it a number of command line flags to customize
     -r or --reverse
        another fastq or fastq.gz file for the pipeline, order does not matter
 
-    -b or --bam
-       path to bam file, may include a wildcard for multiple ban files
+    -in or --reads
+       path to reads (generally from pacbio), may include a wildcard for multiple files, can be fastq or bam
 
 
   suggested:
