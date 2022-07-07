@@ -129,7 +129,7 @@ module load nextflow/20.07.1
 	-n "Neodiprion_virginianus_male" \
 	-f RawHiC/*_R1.fastq.gz \
 	-r RawHiC/*_R2.fastq.gz \
-	-b 'RawHiFi/*.bam' \
+	-in 'RawHiFi/*.bam' \
 	-m heterozygous \
 	-t 40 \
 	--slurm-usda \
