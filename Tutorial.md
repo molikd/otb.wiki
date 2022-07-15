@@ -23,7 +23,13 @@ After cloning otb, and getting your data ready, it is time to start an otb.sh ru
 When you run otb.sh you will give it a number of command line flags to customize the run, the total flags are as follows:
 
 ```
-  utilities 
+otb: Only The Best (Genome Assemblies)
+  [NOTE] otb must be run from the directory it is in, only ./otb.sh will work
+  [NOTE] run.nf must be in the same directory as otb.sh
+  [NOTE] ./config holds grid config files
+  [NOTE] ./scr holds scripts on which otb relies
+
+  utilities
     -h or --help
        display this message and exit
 
@@ -31,37 +37,50 @@ When you run otb.sh you will give it a number of command line flags to customize
        display otb version and exit
 
     -s or --supress
-       supress stop and checks, and submit without sending to background
+       supress "stop and gather user input", and submit without sending to background
 
     -c or --check
        perform checks to insure smoother operation
 
   required:
     -f or --forward
-       a fastq or fastq.gz file for the pipline, order does not matter
+       a fastq or fastq.gz file for the pipline, in HiC runs this is one of the sequencing files, in a trio run, this is either the maternal or paternal sequences, order does not matter
 
     -r or --reverse
-       another fastq or fastq.gz file for the pipeline, order does not matter
+       another fastq or fastq.gz file for the pipeline, in HiC runs this is one of the sequencing files, in a trio run, this is either the materna    l or paternal sequences, order does not matter
 
     -in or --reads
-       path to reads (generally from pacbio), may include a wildcard for multiple files, can be fastq or bam
+       path to HiFi reads (generally from pacbio), may include a wildcard for multiple files, can be fastq or bam
 
 
   suggested:
     -m or --mode
-       mode to use, must be one of "phasing","homozygous","heterozygous","trio", default: homozygous
+       mode to use, must be one of "phasing","homozygous","heterozygous","primary","trio", default: homozygous
 
     -t or --threads
        number of threads to use, clusters sometimes use this as number of cores, default: 20
 
     -n or --name
-       a name for the assembly 
+       a name for the assembly
+
+    -y or --yahs
+       run yahs as well
 
     grid computing:
        select one of the following, defaults to local which is highly not-recomended
-    --sge
-    --slurm
-    --slurm-usda
+    -u or --runner
+       runner choices are:
+          "sge": generic sge
+          "slurm": generic slurm
+          "slurm_usda": USDA Ceres Cluster
+          "slurm_usda_atlas": USDA Atlas Cluster, unstable
+          "slurm_usd_mem": USDA Ceres Large Memory on Ceres
+          "none": Local running
+        you can also overload runner by giving a custom config in the /config directory without the .cfg.
+        An exmple: there exists a config in the config directory called torque.cfg the following would
+        be used:
+          --runner torque
+        the /config would not be included, otb.sh only looks in the config directory, and the .cfg is appended
 
     --polish-type
        turn on polishing one of:
@@ -84,14 +103,27 @@ When you run otb.sh you will give it a number of command line flags to customize
           use a specific lineage with busco (recomended)
        -p or --busco-path
           run busco in offline mode, with path to database, or with database name to try and download
+
+    K-mer counting
+        options for k-mer counting
+    -k or --kmer
+        one of:
+          "kmc": use kmc for k-mer counting
+          "jellyfish": use jellyfish for k-mer counting
+
+    Shhquis.jl:
+       Shhquis options, optional
+       --hclust-linkage
+          linkage is one of single, average, complete, ward, ward_presquared. Deafults to average.
 ```
 
-The big options are the mode of operation, the type of polishing (if any), and busco options. The mode of operations is denoted by `--mode` or `-m` and is followed by one of:
+The most important options are the mode of operation, the type of polishing (if any), and busco options. The mode of operations is denoted by `--mode` or `-m` and is followed by one of:
 
 * `phasing` - phased genomes with Hi-C data
-* `homozygous` - for homozygous genomes with Hi-C data
-* `heterozygous` - heterozygous genomes with Hi-C data
-* `trio` - trio binned genomes with Hi-C data
+* `homozygous` - for homozygous genomes
+* `heterozygous` - heterozygous genomes 
+* `trio` - trio binned genomes with maternal and paternal data
+* `primary` - run for a primary and alternate assembly
 
 Polishing can be one of three pipelines, a simple (ragtag.py with error corrected reads), a merfin, or a google deep variant polish, you can also choose not to polish. 
 
