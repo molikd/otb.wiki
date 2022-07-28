@@ -10,7 +10,9 @@ Clone down the otb directory:
 
 There are two types of input you'll need to run otb, a bam file of your HiFi reads, and a left and right fastq/fasta of your Hi-C reads. 
 
-If `$NXF_SINGULARITY_CACHEDIR` is set in your .bashrc or more generally in your environment, otb will try to download to that directory. You can prefetch the containers with [prefetch_containers.sh](otb-and-singularity-containers)
+If `$NXF_SINGULARITY_LIBRARYDIR` is set in your .bashrc or more generally in your environment, otb will try to download to that directory. You can prefetch the containers with [prefetch_containers.sh](otb-and-singularity-containers)
+
+**Note:** We recommend setting NXF_SINGULARITY_LIBRARYDIR in your bashrc (or similar CLI environment) so that otb singularity containers are not downloaded more than once. 
 
 ## Running otb 
 
@@ -42,12 +44,21 @@ otb: Only The Best (Genome Assemblies)
     -c or --check
        perform checks to insure smoother operation
 
+    --lite
+       don't perform anything with HiC
+
   required:
     -f or --forward
        a fastq or fastq.gz file for the pipline, in HiC runs this is one of the sequencing files, in a trio run, this is either the maternal or paternal sequences, order does not matter
 
     -r or --reverse
-       another fastq or fastq.gz file for the pipeline, in HiC runs this is one of the sequencing files, in a trio run, this is either the materna    l or paternal sequences, order does not matter
+       another fastq or fastq.gz file for the pipeline, in HiC runs this is one of the sequencing files, in a trio run, this is either the maternal or paternal sequences, order does not matter
+
+    --matf and --matr
+       optional maternal sequences forward and reverse
+
+    --patf and --patr
+       optional paternal sequences forward and reverse
 
     -in or --reads
        path to HiFi reads (generally from pacbio), may include a wildcard for multiple files, can be fastq or bam
@@ -55,7 +66,7 @@ otb: Only The Best (Genome Assemblies)
 
   suggested:
     -m or --mode
-       mode to use, must be one of "phasing","homozygous","heterozygous","primary","trio", default: homozygous
+       mode to use, must be one of "phasing","default","trio","primary". default: "default"
 
     -t or --threads
        number of threads to use, clusters sometimes use this as number of cores, default: 20
@@ -65,6 +76,9 @@ otb: Only The Best (Genome Assemblies)
 
     -y or --yahs
        run yahs as well
+
+    --purge-dups
+       [0-3], the amount of dups purging requested in HiFiASM, by default no purging is done. default: 0
 
     grid computing:
        select one of the following, defaults to local which is highly not-recomended
@@ -88,6 +102,9 @@ otb: Only The Best (Genome Assemblies)
           "merfin": merfin variant calls ontop of ragtag, bcftools consensus
           "dv": deep variant calls ontop of ragtag, bcftools consensus
 
+    --hapscaffold
+       turn on ragtag scaffolding for the haplotypes to algin and add N's to the haplotypes from the primary/parental genome
+
     busco:
        busco options, requires a lineage option
     --busco
@@ -103,6 +120,8 @@ otb: Only The Best (Genome Assemblies)
           use a specific lineage with busco (recomended)
        -p or --busco-path
           run busco in offline mode, with path to database, or with database name to try and download
+       --evalue
+          change default busco evalue, default is 0.001
 
     K-mer counting
         options for k-mer counting
@@ -120,8 +139,7 @@ otb: Only The Best (Genome Assemblies)
 The most important options are the mode of operation, the type of polishing (if any), and busco options. The mode of operations is denoted by `--mode` or `-m` and is followed by one of:
 
 * `phasing` - phased genomes with Hi-C data
-* `homozygous` - for homozygous genomes
-* `heterozygous` - heterozygous genomes 
+* `default` - for homozygous and heterozygous genomes 
 * `trio` - trio binned genomes with maternal and paternal data
 * `primary` - run for a primary and alternate assembly
 
