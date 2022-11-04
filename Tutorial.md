@@ -25,7 +25,6 @@ After cloning otb, and getting your data ready, it is time to start an otb.sh ru
 When you run otb.sh you will give it a number of command line flags to customize the run, the total flags are as follows:
 
 ```
-otb: Only The Best (Genome Assemblies)
   [NOTE] otb must be run from the directory it is in, only ./otb.sh will work
   [NOTE] run.nf must be in the same directory as otb.sh
   [NOTE] ./config holds grid config files
@@ -102,6 +101,9 @@ otb: Only The Best (Genome Assemblies)
           "merfin": merfin variant calls ontop of ragtag, bcftools consensus
           "dv": deep variant calls ontop of ragtag, bcftools consensus
 
+    --patch 
+       perform error corrected read patching as part of polishing
+
     --hapscaffold
        turn on ragtag scaffolding for the haplotypes to algin and add N's to the haplotypes from the primary/parental genome
 
@@ -133,7 +135,7 @@ otb: Only The Best (Genome Assemblies)
     Shhquis.jl:
        Shhquis options, optional
        --hclust-linkage
-          linkage is one of single, average, complete, ward, ward_presquared. Deafults to average.
+          linkage is one of single, average, complete, ward, ward_presquared. Defaults to average.
 ```
 
 The most important options are the mode of operation, the type of polishing (if any), and busco options. The mode of operations is denoted by `--mode` or `-m` and is followed by one of:
@@ -166,80 +168,169 @@ You can also create an execution script for otb, you'll use the `-s` flag for a 
 ```bash
 #!/bin/bash
 #SBATCH -N 1
-#SBATCH -n 8
+#SBATCH -n 2
 #SBATCH -p long
-#SBATCH -o "stdout.%j.%N" 		# standard out %j adds job number to outputfile name and %N adds the node
-#SBATCH -e "stderr.%j.%N" 		#optional but it prints our standard error
-#SBATCH --mail-user=david.molik
-#SBATCH --mail-type=START,END,FAIL               #will receive an email when job ends or fails 
+#SBATCH -o "otb.stdout.%j.%N" 		# standard out %j adds job number to outputfile name and %N adds the node
+#SBATCH -e "otb.stderr.%j.%N" 		#optional but it prints our standard error
+#SBATCH --mail-user=<username>
+#SBATCH --mail-type=START,END,FAIL               #will receive an email when job ends or fails
 
 module load nextflow/20.07.1
 
-./otb.sh \
-	-n "Neodiprion_virginianus_male" \
-	-f RawHiC/*_R1.fastq.gz \
-	-r RawHiC/*_R2.fastq.gz \
-	-in 'RawHiFi/*.bam' \
-	-m heterozygous \
-	-t 40 \
-	--slurm-usda \
-	--polish-type simple \
-	--busco \
-	-l /project/ag100pest/software/OTB_test/busco \
-	-p 'insecta_odb10' \
-	-c -s
+#sometimes HiC data comes out as bz2, otb likes gz so here is how you would convert:
+#bzcat RawHiC/JNBN_HiC_NA_NA_GTGAAA_Bombus_huntii-Bombus_huntii_HiC_I1143_L4_R1.fastq.bz2 | gzip -c > RawHiC/JNBN_HiC_NA_NA_GTGAAA_Bombus_huntii-Bombus_huntii_HiC_I1143_L4_R1.fastq.gz
+#bzcat RawHiC/JNBN_HiC_NA_NA_GTGAAA_Bombus_huntii-Bombus_huntii_HiC_I1143_L4_R2.fastq.bz2 | gzip -c > RawHiC/JNBN_HiC_NA_NA_GTGAAA_Bombus_huntii-Bombus_huntii_HiC_I1143_L4_R2.fastq.gz
+
+# We need an assembly name, generally this is just the name of the organism"
+# Assembly_Name="Bombus_huntii"
+Assembly_Name=$(basename "$( pwd )")
+
+# Foward and reverse reads
+Forward="RawData/*_R1.fastq.gz"
+Reverse="RawData/*_R2.fastq.gz"
+CCS='RawData/*.fastq'
+
+#Comment/Uncommment for busco
+#Busco="--busco" #Busco will be run
+Busco="" #Busco will not be run
+
+#Comment/Uncommment for Yahs
+Yahs="-y" #Yahs will be run
+#Yahs="" #Yahs will not be run
+
+#Comment/Uncomment for Polishing (only select one of)
+#Polish_Type="" #No polishing
+Polish_Type="simple" #Simple Polishing
+#Polish_Type="dv" #Deep Variant Polishing
+#Polish_Type="merfin" #merfin Polishing
+
+#Comment/Uncomment for Type (only select one of)
+#HiFi_Type="phasing"
+HiFi_Type="default"
+#HiFi_Type="trio"
+
+#Comment/Uncomment for Runner (only select one of)
+#Runner="slurm_usda"
+Runner="slurm_usda_mem"
+
+Threads="32"
+
+Busco_Location="-l /project/ag100pest/software/OTB_test/busco"
+Busco_DB="-p insecta_odb10"
+
+if [[ -z "$BUSCO" ]]; then
+  ./otb.sh -n ${Assembly_Name} -f "$( echo ${Forward})" -r "$(echo ${Reverse})" -in "$(echo ${CCS})" -m ${HiFi_Type} -t ${Threads} ${Yahs} ${Busco} --polish_type ${Polish_Type} --runner ${Runner} -c -s
+else
+  ./otb.sh -n ${Assembly_Name} -f "$( echo ${Forward})" -r "$(echo ${Reverse})" -in "$(echo ${CCS})" -m ${HiFi_Type} -t ${Threads} ${Yahs} ${Busco} ${Busco_Location} ${Busco_DB} --polish_type ${Polish_Type} --runner ${Runner} -c -s
+fi
 ```
 
 ## Results
 
-Your results will be in /results, and will take the form of:
+Your results will be in /results, and will look like this example:
 
 ```
 results/
-├── busco_no_polish
-├── busco_polish
-├── filtering
-│   ├── bam_check.log.txt
-│   ├── fastq_check.log.txt
-│   └── filtering_information.log.txt
-├── genome
+├── 00_ordination
+│   ├── genomescope
+│   │   ├── kcov.txt -> ../../../work/50/d9490a0840a70f1833e73c9384edb6/kcov.txt
+│   │   ├── prosapia_bivincta
+│   │   │   ├── fitted_hist.png -> ../../../../work/50/d9490a0840a70f1833e73c9384edb6/prosapia_bivincta/fitted_hist.png
+│   │   │   ├── linear_plot.png -> ../../../../work/50/d9490a0840a70f1833e73c9384edb6/prosapia_bivincta/linear_plot.png
+│   │   │   ├── log_plot.png -> ../../../../work/50/d9490a0840a70f1833e73c9384edb6/prosapia_bivincta/log_plot.png
+│   │   │   ├── lookup_table.txt -> ../../../../work/50/d9490a0840a70f1833e73c9384edb6/prosapia_bivincta/lookup_table.txt
+│   │   │   ├── model.txt -> ../../../../work/50/d9490a0840a70f1833e73c9384edb6/prosapia_bivincta/model.txt
+│   │   │   ├── progress.txt -> ../../../../work/50/d9490a0840a70f1833e73c9384edb6/prosapia_bivincta/progress.txt
+│   │   │   ├── summary.txt -> ../../../../work/50/d9490a0840a70f1833e73c9384edb6/prosapia_bivincta/summary.txt
+│   │   │   ├── transformed_linear_plot.png -> ../../../../work/50/d9490a0840a70f1833e73c9384edb6/prosapia_bivincta/transformed_linear_plot.png
+│   │   │   └── transformed_log_plot.png -> ../../../../work/50/d9490a0840a70f1833e73c9384edb6/prosapia_bivincta/transformed_log_plot.png
+│   │   └── version.txt -> ../../../work/50/d9490a0840a70f1833e73c9384edb6/version.txt
 │   ├── left.fastq.gz.stats
 │   ├── log
+│   │   ├── filtering
+│   │   │   ├── filtering_information.log.txt
+│   │   │   ├── hic_check.log.txt
+│   │   │   └── hifi_check.log.txt
+│   │   └── genomescope
+│   │       ├── genomescope2.log.txt
+│   │       └── kmer_counter.log.txt
+│   └── right.fastq.gz.stats
+├── 01_hifiasm
+│   ├── busco
+│   │   ├── busco_downloads -> ../../../work/f2/97d831cd35a759902c36dc40aa1fe1/busco_downloads
+│   │   ├── busco.flag.txt -> ../../../work/f2/97d831cd35a759902c36dc40aa1fe1/busco.flag.txt
+│   │   └── prosapia_bivincta_prosapia_bivincta.hic.p_ctg.gfa.fasta_busco -> ../../../work/f2/97d831cd35a759902c36dc40aa1fe1/prosapia_bivincta_prosapia_bivincta.hic.p_ctg.gfa.fasta_busco
+│   ├── log
+│   │   ├── busco.log.txt
 │   │   ├── gfa2fasta.log.txt
 │   │   └── HiFiASM.log.txt
-│   ├── Neodiprion_virginianus_male.bp.hap1.p_ctg.gfa.fasta 
-│   ├── Neodiprion_virginianus_male.bp.hap1.p_ctg.gfa.fasta.stats
-│   ├── Neodiprion_virginianus_male.bp.hap2.p_ctg.gfa.fasta
-│   ├── Neodiprion_virginianus_male.bp.p_ctg.gfa.fasta 
-│   └── right.fastq.gz.stats
-├── genomescope
-│   ├── genomescope2.log.txt
-│   ├── jellyfish.log.txt
-│   ├── kcov.txt 
-│   ├── Neodiprion_virginianus_male
-│   │   ├── fitted_hist.png 
-│   │   ├── linear_plot.png 
-│   │   ├── log_plot.png 
-│   │   ├── lookup_table.txt
-│   │   ├── model.txt 
-│   │   ├── progress.txt 
-│   │   ├── summary.txt 
-│   │   ├── transformed_linear_plot.png 
-│   │   └── transformed_log_plot.png 
-│   └── version.txt 
+│   ├── prosapia_bivincta.hic.hap1.p_ctg.gfa.fasta -> ../../work/65/7ccfc208649c919f86eefc913f5f06/prosapia_bivincta.hic.hap1.p_ctg.gfa.fasta
+│   ├── prosapia_bivincta.hic.hap1.p_ctg.gfa.fasta.stats
+│   ├── prosapia_bivincta.hic.hap2.p_ctg.gfa.fasta -> ../../work/de/9b8f07cbac43d70d49f59bf651b2ea/prosapia_bivincta.hic.hap2.p_ctg.gfa.fasta
+│   ├── prosapia_bivincta.hic.hap2.p_ctg.gfa.fasta.stats
+│   ├── prosapia_bivincta.hic.p_ctg.gfa.fasta -> ../../work/87/cd5bdd2594bb489eee21ed303b8ddb/prosapia_bivincta.hic.p_ctg.gfa.fasta
+│   └── prosapia_bivincta.hic.p_ctg.gfa.fasta.stats
+├── 02_hicstuff
+│   ├── hicstuff_out
+│   │   ├── abs_fragments_contacts_weighted.bg2 -> ../../../work/85/864455fedbceda667a3503ff190452/hicstuff_out/abs_fragments_contacts_weighted.bg2
+│   │   ├── fragments_list.txt -> ../../../work/85/864455fedbceda667a3503ff190452/hicstuff_out/fragments_list.txt
+│   │   ├── info_contigs.txt -> ../../../work/85/864455fedbceda667a3503ff190452/hicstuff_out/info_contigs.txt
+│   │   └── plots
+│   │       └── frags_hist.pdf -> ../../../../work/85/864455fedbceda667a3503ff190452/hicstuff_out/plots/frags_hist.pdf
+│   ├── log
+│   │   ├── hicstuff.log.txt
+│   │   └── ragtag.log.txt
+│   └── ragtag.patch.fasta.stats
+├── 03_polish
+│   └── log
+│       └── faidx.log.txt
+├── 04_yahs
+│   ├── log
+│   │   ├── bam.sort.log.txt
+│   │   ├── bwa.log.txt
+│   │   └── yahs.log.txt
+│   ├── yahs.no_polish.bin -> ../../work/76/048cf591c9791adb49455d55ae02b6/yahs.no_polish.bin
+│   ├── yahs.no_polish.JBAT -> ../../work/76/048cf591c9791adb49455d55ae02b6/yahs.no_polish.JBAT
+│   ├── yahs.no_polish.JBAT.assembly -> ../../work/76/048cf591c9791adb49455d55ae02b6/yahs.no_polish.JBAT.assembly
+│   ├── yahs.no_polish.JBAT.assembly.agp -> ../../work/76/048cf591c9791adb49455d55ae02b6/yahs.no_polish.JBAT.assembly.agp
+│   ├── yahs.no_polish.JBAT.liftover -> ../../work/76/048cf591c9791adb49455d55ae02b6/yahs.no_polish.JBAT.liftover
+│   ├── yahs.no_polish.JBAT.txt -> ../../work/76/048cf591c9791adb49455d55ae02b6/yahs.no_polish.JBAT.txt
+│   ├── yahs.no_polish_no_break.agp -> ../../work/76/048cf591c9791adb49455d55ae02b6/yahs.no_polish_no_break.agp
+│   ├── yahs.no_polish_r01.agp -> ../../work/76/048cf591c9791adb49455d55ae02b6/yahs.no_polish_r01.agp
+│   ├── yahs.no_polish_r01_break.agp -> ../../work/76/048cf591c9791adb49455d55ae02b6/yahs.no_polish_r01_break.agp
+│   ├── yahs.no_polish_r02.agp -> ../../work/76/048cf591c9791adb49455d55ae02b6/yahs.no_polish_r02.agp
+│   ├── yahs.no_polish_r02_break.agp -> ../../work/76/048cf591c9791adb49455d55ae02b6/yahs.no_polish_r02_break.agp
+│   ├── yahs.no_polish_r03.agp -> ../../work/76/048cf591c9791adb49455d55ae02b6/yahs.no_polish_r03.agp
+│   ├── yahs.no_polish_r03_break.agp -> ../../work/76/048cf591c9791adb49455d55ae02b6/yahs.no_polish_r03_break.agp
+│   ├── yahs.no_polish_r04.agp -> ../../work/76/048cf591c9791adb49455d55ae02b6/yahs.no_polish_r04.agp
+│   ├── yahs.no_polish_r04_break.agp -> ../../work/76/048cf591c9791adb49455d55ae02b6/yahs.no_polish_r04_break.agp
+│   ├── yahs.no_polish_r05.agp -> ../../work/76/048cf591c9791adb49455d55ae02b6/yahs.no_polish_r05.agp
+│   ├── yahs.no_polish_r05_break.agp -> ../../work/76/048cf591c9791adb49455d55ae02b6/yahs.no_polish_r05_break.agp
+│   ├── yahs.no_polish_r06.agp -> ../../work/76/048cf591c9791adb49455d55ae02b6/yahs.no_polish_r06.agp
+│   ├── yahs.no_polish_r06_break.agp -> ../../work/76/048cf591c9791adb49455d55ae02b6/yahs.no_polish_r06_break.agp
+│   ├── yahs.no_polish_scaffolds_final.agp -> ../../work/76/048cf591c9791adb49455d55ae02b6/yahs.no_polish_scaffolds_final.agp
+│   └── yahs.no_polish_scaffolds_final.fa -> ../../work/76/048cf591c9791adb49455d55ae02b6/yahs.no_polish_scaffolds_final.fa
+├── 05_yahs_on_polish
+│   └── log
+├── 05_yahs_on_pol     ish
+│   └── log
 └── software_versions
     ├── any2fasta_version.txt
-    ├── bbtools_version.txt
     ├── bcftools_version.txt
     ├── busco_version.txt
+    ├── bwa_mem_2_version.txt
+    ├── deepvariant_version.txt
     ├── genomescope_version.txt
+    ├── gfastats_version.txt
     ├── hicstuff_version.txt
     ├── hifiasm_version.txt
     ├── jellyfish_version.txt
+    ├── juicer_tools_version.txt
     ├── pbadapterfilt_version.txt
     ├── ragtag_version.txt
     ├── samtools_version.txt
-    └── shhquis_version.txt
+    ├── shhquis_version.txt
+    └── yahs_version.txt
 ```
 
 Making sense of your [results](otb-`results`-structure)
