@@ -6,13 +6,13 @@ Clone down the otb directory:
 
 `git clone https://github.com/molikd/otb.git`
 
-**Note:** We recommend that you create a /data directory in the top-level otb directory to keep track of input files. These can be soft links.
+> Note: _We recommend that you create a /data directory in the top-level otb directory to keep track of input files. These can be soft links._
 
 There are two types of input you'll need to run otb, a bam file of your HiFi reads, and a left and right fastq/fasta of your Hi-C reads. 
 
 If `$NXF_SINGULARITY_LIBRARYDIR` is set in your .bashrc or more generally in your environment, otb will try to download to that directory. You can prefetch the containers with [prefetch_containers.sh](otb-and-singularity-containers)
 
-**Note:** We recommend setting NXF_SINGULARITY_LIBRARYDIR in your bashrc (or similar CLI environment) so that otb singularity containers are not downloaded more than once. 
+> Note: _We recommend setting NXF_SINGULARITY_LIBRARYDIR in your bashrc (or similar CLI environment) so that otb singularity containers are not downloaded more than once._
 
 ## Running otb 
 
@@ -159,7 +159,7 @@ in general then your call from otb.sh will look like, you can find this in `/rep
 nextflow run run.nf -c config/slurm_usda.cfg --mode="heterozygous" --threads="40" --readf="RawHiC/JBNL_HiC___CAGTGCTT_Neodiprion_virginianus_I1014_L2_R1.fastq.gz" --readr="RawHiC/JBNL_HiC___CAGTGCTT_Neodiprion_virginianus_I1014_L2_R2.fastq.gz" --busco --polish --polishtype="simple" --readbam='RawHiFi/*.bam' --assembly="Neodiprion_virginianus_male"
 ```
 
-**note:** that any number of bam files can be used, by denoting the --readbam command with single quotes.
+> Note: _that any number of bam files can be used, by denoting the --readbam command with single quotes._
 
 There is the possibility that otb will fail, you can submit a ticket for help, but you can start [starting to troubleshoot](how-to-run-check_env.sh-(Check-Environment)) yourself. It's possible if you are running otb on an older cluster that singularity may give issues, there are some [simple changes](Running-otb-with-unprivileged-user-on-an-older-HPC) you can check. 
 
@@ -340,9 +340,13 @@ results/
 - 04_yahs holds outputs from yahs being run on 01/02, the unpolished vresions
 - 05_yahs_on_polish holds outputs from yahs on polished outputs
 
-**Further Reading:** Making sense of your [results](otb-`results`-structure)
+> Further Reading: _Making sense of your [results](otb-`results`-structure)_
 
 ## Running your first otb run
+
+<blockquote style="padding: 1em; color: var(--color-fg-muted); border: .25em solid var(--color-border-default);" >
+ Further Reading: <i>Making sense of your [results](otb-`results`-structure)</i>
+</blockquote>
 
 
 
