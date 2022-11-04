@@ -340,13 +340,13 @@ results/
 - 04_yahs holds outputs from yahs being run on 01/02, the unpolished vresions
 - 05_yahs_on_polish holds outputs from yahs on polished outputs
 
-> Further Reading: _Making sense of your [results](otb-`results`-structure)_
+<blockquote style="padding: 1em; color: var(--color-fg-muted); border: .25em solid var(--color-border-default);" cite="https://github.com/molikd/otb/wiki/otb-%60results%60-structure" >
+ Further Reading: <i>Making sense of your [results](otb-`results`-structure)</i>
+</blockquote>
 
 ## Running your first otb run
 
-<blockquote style="padding: 1em; color: var(--color-fg-muted); border: .25em solid var(--color-border-default);" >
- Further Reading: <i>Making sense of your [results](otb-`results`-structure)</i>
-</blockquote>
+
 
 
 
