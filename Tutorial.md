@@ -333,14 +333,16 @@ results/
     └── yahs_version.txt
 ```
 
-00_ordination holds logs and outputs from getting the data ready, importantly genomescope outputs exist in this directory
-01_hifiasm holds outputs from running hifiasm, as well as busco for hifiasm
-02_hicstuff holds outputs from running hicstuff
-03_polish holds outputs from any polishing, normally variant reduction and scaffold combinations where possible
-04_yahs holds outputs from yahs being run on 01/02, the unpolished vresions
-05_yahs_on_polish holds outputs from yahs on polished outputs
+- 00_ordination holds logs and outputs from getting the data ready, importantly genomescope outputs exist in this directory
+- 01_hifiasm holds outputs from running hifiasm, as well as busco for hifiasm
+- 02_hicstuff holds outputs from running hicstuff
+- 03_polish holds outputs from any polishing, normally variant reduction and scaffold combinations where possible
+- 04_yahs holds outputs from yahs being run on 01/02, the unpolished vresions
+- 05_yahs_on_polish holds outputs from yahs on polished outputs
 
 **Further Reading:** Making sense of your [results](otb-`results`-structure)
 
 ## Running your first otb run
+
+
 
