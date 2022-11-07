@@ -344,7 +344,47 @@ results/
 
 ## Running your first otb run
 
+On a typical HPC cluster singularity and nextflow are usally already installed. `otb` is a wrapped nextflow script, so if a user wanted they could run otb from nextflow. However, A layer of abstraction was added to `otb` through the use of a bash script `otb.sh` this script provides some environment checking, and nextflow construction methods. `otb.sh` also will try it's best to setup the required singularity environment and busco if required. 
 
+### Setup
+
+#### Data
+
+In our first time scenario, let's assume that our data is in subdirectories, and that both sets of data are in the .fastq.gz filetype:
+
+```
+/RawData/RawHiFi/ 
+/RawData/RawHiC/
+```
+
+#### Environment
+
+In our scenario, let's set the Singularity Nextflow directory in a .bashrc environment file: 
+
+```
+vim ~/.bashrc
+```
+
+and add the line:
+
+```
+NXF_SINGULARITY_CACHEDIR="/some/directory"
+```
+
+Doing this ensures that singularity containers will always be placed in the same directory, and will prevent replication of singularity containers between runs.
+
+#### Getting otb
+
+Now that the environment is set up for running `otb` we can grab the otb package itself, it is recommended to clone the entirety of `otb` for each otb run that the user may want to complete, since the singularity containers across runs are all stored in a central location, the net effect on disk space for the `otb` code is minimal. 
+
+```
+git clone git@github.com:molikd/otb.git
+```
+
+> Note: an ssh git clone from git hub requires that ssh keys are setup to your git account, this requires that [you have a github.com account](https://docs.github.com/en/get-started/signing-up-for-github/signing-up-for-a-new-github-account), and that [you have added an ssh key attached to your github account from your HPC system](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account). 
+
+
+After cloning otb.sh can be run, there are several ways to do this, if you are on an HPC that uses the slrum submission script, you can edit the otb.template.slurm or otb.lite.template.slurm. ./otb.sh could be run from the command line as well.
 
 
 
