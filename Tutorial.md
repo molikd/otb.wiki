@@ -453,20 +453,26 @@ and
 
 keep the run type as default:
 
+```
 #Comment/Uncomment for Type (only select one of)
 #HiFi_Type="phasing"
 HiFi_Type="default"
 #HiFi_Type="trio"
+```
 
 This should be a fairly quick run ( several hours) without the extra bells and whistles. 
 
 The runner and threads we can keep to defaults as well. 
 
+```
 #Comment/Uncomment for Runner (only select one of)
 Runner="slurm_usda"
 #Runner="slurm_usda_mem"
+```
 
+```
 Threads="32"
+```
 
 #### Running otb
 
