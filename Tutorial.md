@@ -342,7 +342,7 @@ results/
 
 > Further Reading: _Making sense of your [results](otb-`results`-structure)_
 
-## Running your first otb run
+## Running your first otb run, headless, on an HPC, and with slurm
 
 On a typical HPC cluster singularity and nextflow are usally already installed. `otb` is a wrapped nextflow script, so if a user wanted they could run otb from nextflow. However, A layer of abstraction was added to `otb` through the use of a bash script `otb.sh` this script provides some environment checking, and nextflow construction methods. `otb.sh` also will try it's best to setup the required singularity environment and busco if required. 
 
@@ -353,9 +353,12 @@ On a typical HPC cluster singularity and nextflow are usally already installed. 
 In our first time scenario, let's assume that our data is in subdirectories, and that both sets of data are in the .fastq.gz filetype:
 
 ```
-/RawData/RawHiFi/ 
-/RawData/RawHiC/
+/project/ag100pest/Prosapia_bivincta_otb_test/RawHiFiData
+/project/ag100pest/Prosapia_bivincta_otb_test/RawHiCData
 ```
+
+we'll need to remember to location of this data. 
+
 
 #### Environment
 
@@ -385,6 +388,97 @@ git clone git@github.com:molikd/otb.git
 
 
 After cloning otb.sh can be run, there are several ways to do this, if you are on an HPC that uses the slrum submission script, you can edit the otb.template.slurm or otb.lite.template.slurm. ./otb.sh could be run from the command line as well.
+
+It's a good idea to start off by making a copy of the slurm template, this way the defaults are stored in the directory:
+
+```
+cp otb.template.slurm otb.Prosapia_bivincta.slurm
+```
+
+> Note: make sure to keep the copy in the same directory as the original, like shown. 
+
+In this case since we have both HiFi and HiC data, modifying the lines:
+
+```
+Forward="RawData/*_R1.fastq.gz"
+Reverse="RawData/*_R2.fastq.gz"
+CCS='RawData/*.fastq'
+```
+
+to 
+
+```
+Forward="/project/ag100pest/Prosapia_bivincta_otb_test/RawHiCData/Pbis-GTCCGC_HiC_S2_L001_R1_001.fastq.gz"
+Reverse="/project/ag100pest/Prosapia_bivincta_otb_test/RawHiCData/Pbis-GTCCGC_HiC_S2_L001_R2_001.fastq.gz"
+CCS='/project/ag100pest/Prosapia_bivincta_otb_test/RawHiFiData/*.hifi_reads.fastq.gz'
+```
+
+to point otb at the right data. 
+
+We should also make sure that slurm emails the user so modify the line:
+
+```
+#SBATCH --mail-user=<username>
+```
+
+with the users email replacing "<username>"
+
+we'll also make sure busco doesn't run by commenting out the line that would make busco run:
+
+```
+#Comment/Uncommment for busco
+#Busco="--busco" #Busco will be run
+Busco="" #Busco will not be run
+```
+
+We won't run yahs:
+
+```
+#Comment/Uncommment for Yahs
+#Yahs="-y" #Yahs will be run
+Yahs="" #Yahs will not be run
+```
+
+We'll turn off the polishing:
+
+```
+#Comment/Uncomment for Polishing (only select one of)
+Polish_Type="" #No polishing
+#Polish_Type="simple" #Simple Polishing
+#Polish_Type="dv" #Deep Variant Polishing
+#Polish_Type="merfin" #merfin Polishing
+```
+
+and 
+
+keep the run type as default:
+
+#Comment/Uncomment for Type (only select one of)
+#HiFi_Type="phasing"
+HiFi_Type="default"
+#HiFi_Type="trio"
+
+This should be a fairly quick run ( several hours) without the extra bells and whistles. 
+
+The runner and threads we can keep to defaults as well. 
+
+#Comment/Uncomment for Runner (only select one of)
+Runner="slurm_usda"
+#Runner="slurm_usda_mem"
+
+Threads="32"
+
+#### Running otb
+
+Now that the template file has been edited, running otb in headless mode is as simple as:
+
+```
+sbatch otb.Prosapia_bivincta.slurm
+```
+
+
+
+
 
 
 
