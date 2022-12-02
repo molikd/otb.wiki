@@ -395,7 +395,7 @@ It's a good idea to start off by making a copy of the slurm template, this way t
 cp otb.template.slurm otb.Prosapia_bivincta.slurm
 ```
 
-> Note: make sure to keep the copy in the same directory as the original, like shown. 
+> Note: make sure to keep the copy in the same directory as the original, like shown. otb can not take softlinks due to nextflow. 
 
 In this case since we have both HiFi and HiC data, modifying the lines:
 
